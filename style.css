@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Legacy Square ITC W04 UItra', sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #111;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,#ffd6e0,#e0c3fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: 0.5s;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 80px;
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid #eee;
+  z-index: 100;
+}
+
+.nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 100px;
+  overflow: hidden;
+}
+
+.parallax-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #ff8fab, #e0c3fc, #a2d2ff, #ffd6e0);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-text {
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 5rem;
+}
+
+.hero img {
+  width: 550px;
+  border-radius: 30px;
+  z-index: 2;
+}
+
+.letters-section {
+  padding: 80px 100px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-inner {
+  height: 120px;
+  transition: 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 120px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+}
+
+.card-front { background: #fafafa; }
+
+.card-back {
+  background: rgb(223, 148, 207);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.carousel {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel .card {
+  flex: 0 0 33.333%;
+  display: flex;
+  justify-content: center;
+}
+
+.carousel img {
+  width: 85%;
+  border-radius: 20px;
+  opacity: 0.3;
+  transform: scale(0.8) rotateY(15deg);
+  filter: blur(4px);
+  transition: 0.6s;
+}
+
+.carousel img.active {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: blur(0);
+}
+
+#bgGlow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  transform: translate(-50%, -50%);
+  filter: blur(140px);
+  z-index: -1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 80%;
+  border-radius: 20px;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff8fab;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  color: white;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp 1s forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+.letters-section h2,
+.gallery-section h2 {
+  text-align: center;
+  width: 100%;
+}
+/* FINAL LETTER SECTION */
+.final-letter {
+  padding: 120px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+
+/* soft floating card */
+.letter-card {
+  max-width: 650px;
+  padding: 60px 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+/* subtle hover (very soft) */
+.letter-card:hover {
+  transform: translateY(-5px);
+}
+
+/* title */
+.letter-card h2 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+/* text */
+.letter-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* signature */
+.signature {
+  margin-top: 30px;
+  font-style: italic;
+  opacity: 0.7;
+}
